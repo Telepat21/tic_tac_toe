@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хрестики-нулики</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Хрестики-нулики</h1>
+
+    <section class="modes" aria-label="Режим гри">
+      <button class="mode-btn active" data-mode="pvp" type="button">👥 Два гравці</button>
+      <button class="mode-btn" data-mode="pve" type="button">🤖 Проти бота</button>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <section id="board" class="board" aria-label="Ігрове поле">
+      <!-- 9 клітинок генеруються у script.js -->
+    </section>
+
+    <section class="controls">
+      <button id="newGame" class="btn primary" type="button">Нова гра</button>
+      <button id="resetScore" class="btn" type="button">Скинути рахунок</button>
+    </section>
+
+    <section class="score" aria-label="Рахунок">
+      <h2>Рахунок <span id="modeLabel" class="mode-label"></span></h2>
+      <div class="score-grid">
+        <div class="score-item"><span id="labelX" class="score-name">Гравець X</span><span id="scoreX" class="score-value">0</span></div>
+        <div class="score-item"><span class="score-name">Нічия</span><span id="scoreDraw" class="score-value">0</span></div>
+        <div class="score-item"><span id="labelO" class="score-name">Гравець O</span><span id="scoreO" class="score-value">0</span></div>
+      </div>
+      <p class="total">Зіграно ігор: <strong id="scoreTotal">0</strong></p>
+
+      <h3>Історія ігор</h3>
+      <ul id="history" class="history"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #7a7a7a;
+  --line: #d9d4c7;
+  --x: #d1495b;
+  --o: #2e86ab;
+  --win: #ffe08a;
+  --accent: #3d5a80;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 16px 40px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 2rem;
+}
+
+/* Перемикач режимів */
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.mode-btn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Статус / черговість ходу */
+.status {
+  min-height: 1.6em;
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.status .x { color: var(--x); }
+.status .o { color: var(--o); }
+
+/* Поле */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto 16px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  font-size: clamp(2.5rem, 14vw, 4rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+.cell:hover:not(:disabled) {
+  background: #faf8f3;
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+.cell.win { background: var(--win); }
+
+/* Кнопки керування */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Рахунок */
+.score {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+.score h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.mode-label {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: .9rem;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-name {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.score-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.total {
+  margin: 12px 0 0;
+}
+
+.score h3 {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.history {
+  max-height: 160px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  text-align: left;
+  font-size: .9rem;
+}
+
+.history li {
+  padding: 2px 0;
+}
+
+.history .empty {
+  color: var(--muted);
+}
